@@ -1,0 +1,10 @@
+{
+  "eyebrow": "Our Core",
+  "title": "Four threads that hold our work together",
+  "items": [
+    { "title": "Interdisciplinary", "icon": "web", "text": "Connects the dots of climate change, ecology, livelihoods, economy, environment and climate justice." },
+    { "title": "Systemic", "icon": "systems", "text": "Probes into diverse interconnected local as well as global elements which affect one another, leading into an accelerated climate emergency." },
+    { "title": "Minimalist / Degrowth", "icon": "leaf", "text": "Sensitises communities for sustainable reduction of economic and resource consumption, to undo the commercialisation of all spheres of life and to understand diverse structural inequalities." },
+    { "title": "Symbiosis", "icon": "symbiosis", "text": "Facilitates the realisation of protecting the relationships and partnerships among species for a mutually beneficial and reconciled coexistence." }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "eyebrow": "From the Field",
+  "title": "Moments from our work",
+  "photos": [
+    { "image": "images/forest-cleanup-drive.jpg", "caption": "Forest clean-up with the Umblebailu Forest Range, Bhadravati" },
+    { "image": "images/world-env-day-school-1.jpg", "caption": "World Environment Day with the children of Gnanabodhini Central School" },
+    { "image": "images/nature-walk-volunteers.jpg", "caption": "Nature walk through the Bangalore University campus" },
+    { "image": "images/world-env-day-school-2.jpg", "caption": "Guests and educators at the school's Environment Day programme" },
+    { "image": "images/bajaj-foundation-group.jpg", "caption": "Dhyeya capacity-building programme, Sevagram, Wardha" },
+    { "image": "images/elephant-forest.jpg", "caption": "Elephant corridors of the Western Ghats, what the Sringeri railway puts at risk" }
+  ]
+}

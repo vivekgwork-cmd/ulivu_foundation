@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cms:credentials": "node scripts/cms-credentials.mjs",
+    "cms:local": "npx decap-server"
   },
   "dependencies": {
     "framer-motion": "^13.1.1",

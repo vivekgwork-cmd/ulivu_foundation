@@ -1,0 +1,19 @@
+{
+  "show": true,
+  "eyebrow": "Active Campaign",
+  "title": "Save Sringeri. Save the Western Ghats.",
+  "body": "A proposed Shivamogga–Sringeri–Mangaluru railway line would cut through one of the world's biodiversity hotspots, felling forests, fragmenting wildlife corridors, and destabilising slopes prone to landslides.",
+  "image": "images/malampuzha-foothills.jpg",
+  "points": [
+    "Lakhs of trees at risk across Someshwara & Kudremukh's critical habitats",
+    "Increased human-wildlife conflict and habitat fragmentation",
+    "Landslide and flash-flood risk from blasting and hill-cutting",
+    "Threats to river systems: the Tunga, Bhadra and Netravati"
+  ],
+  "stats": [
+    { "value": "332", "unit": "km", "label": "proposed railway length" },
+    { "value": "₹3,300", "unit": "cr", "label": "estimated project cost" },
+    { "value": "2", "unit": "", "label": "protected reserves in its path" }
+  ],
+  "ask": "Cancel the DPR tender, drop the Sringeri railway alignment, and invest in upgrading existing roads instead."
+}

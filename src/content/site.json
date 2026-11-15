@@ -1,0 +1,44 @@
+{
+  "name": "Ulivu Foundation",
+  "fullName": "Ulivu Foundation Centre for Symbiocene",
+  "tagline": "Conservation · Research · Community",
+  "hero": {
+    "eyebrow": "Centre for Symbiocene · Karnataka, India",
+    "title": "Living as part of nature,",
+    "highlight": "not apart from it.",
+    "subtitle": "Working alongside young people and communities, we nurture a way of living that puts the wellbeing of the entire web of life first.",
+    "image": "images/nilgiris-sunrise.jpg"
+  },
+  "about": {
+    "eyebrow": "Who We Are",
+    "title": "A Gaian world, one living and entwined whole",
+    "body": "Ulivu Foundation Centre for Symbiocene is a registered non-profit organisation (RNPO) founded in 2023. Ulivu Foundation envisions a Gaian world, where the Earth is seen as one living and entwined whole. Here, we value every form of life along with the living system that sustains it.\n\nWorking alongside young people and communities, we nurture a way of living that puts the wellbeing of the entire web of life first, so that animals, plants, rivers, soils, and people can thrive together.",
+    "founded": "2023",
+    "image": "images/forest-mist.jpg"
+  },
+  "symbiocene": {
+    "eyebrow": "The Symbiocene",
+    "statement": "Our work is guided by the Symbiocene, a proposed era in which human societies and the living world sustain each other through mutually beneficial relationships.",
+    "shift": "It moves us beyond asking how to reduce harm toward asking how to live as part of nature.",
+    "body": "We integrate conservation, ecological education, responsible consumption, research, and community engagement with policy advocacy on climate action, and environmental and climate justice. We collaborate with community members, researchers, and institutional partners to build practical and place-based pathways toward harmonious coexistence.",
+    "image": "images/western-ghats-mountains.jpg"
+  },
+  "involved": {
+    "eyebrow": "Join In",
+    "title": "There's a place for you in the Symbiocene",
+    "intro": "Whether you have an hour, a weekend, or an institution behind you, there's a way to plug in.",
+    "cards": [
+      { "title": "Volunteer", "text": "Join a plantation drive, a forest clean-up, or a school outreach session near you.", "cta": "Reach out", "href": "#contact" },
+      { "title": "Partner With Us", "text": "Bring your school, RWA, panchayat or company into an existing programme.", "cta": "Start a conversation", "href": "#contact" },
+      { "title": "Spread the Word", "text": "Follow along, share our campaigns, and help the Save Sringeri ask reach further.", "cta": "Follow on Instagram", "href": "https://www.instagram.com/ulivu_foundation/" }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get In Touch",
+    "title": "Let's grow something together",
+    "intro": "Have a question, an idea, or a school or community that wants to work with us? Reach out through any of these. We read every message.",
+    "whatsapp": "+91 74837 06324",
+    "instagram": "ulivu_foundation",
+    "location": "Bengaluru & Shivamogga, Karnataka"
+  }
+}

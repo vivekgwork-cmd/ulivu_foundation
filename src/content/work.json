@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Our Work",
+  "title": "From soil to policy",
+  "programs": [
+    { "icon": "tree", "title": "Tree Plantation & Urban Forestry", "text": "Partnering with the Bruhat Bengaluru civic body on large-scale sapling drives, including a Kempegowda Jayanti push that joined BDA's bid for a Guinness World Record of 1.5 million saplings across the city in a single day." },
+    { "icon": "recycle", "title": "Waste Management & Circular Economy", "text": "Piloting Kasa @ Source with apartment communities in Bengaluru West to fix waste segregation at the doorstep, alongside public education on moving from a linear take-make-waste model to a truly circular one." },
+    { "icon": "binoculars", "title": "Forest & Wildlife Conservation", "text": "Running highway and forest clean-up drives around Shivamogga with the Karnataka Forest Department's Umblebailu Range and Kuvempu University, and joining Wildlife Week jungle walks near the Elephant Camp at Gajanur." },
+    { "icon": "megaphone", "title": "Advocacy & Environmental Justice", "text": "Leading the Save Sringeri campaign against a proposed 332 km railway line through the fragile Western Ghats, pressing for cancelled tenders and protected forest corridors over short-term gain." },
+    { "icon": "teach", "title": "Education & Women's Livelihoods", "text": "Running eco-friendly lifestyle workshops and World Environment Day programmes in schools and Grama Panchayats, plus “Charaka”, a sustainable-living workshop teaching women traditional skills like hand-spinning yarn, while mentoring MSW interns to lead eco-sensitisation campaigns of their own." },
+    { "icon": "flask", "title": "Research & Capacity Building", "text": "Contributing to national platforms on natural farming, water security and rural livelihoods, and hosting webinars with sustainability practitioners to sharpen our own thinking." }
+  ],
+  "stats": [
+    { "value": 1500000, "suffix": "", "label": "Sapling pledge, BDA Guinness World Record drive" },
+    { "value": 6, "suffix": "", "label": "Focus areas, from soil to policy" },
+    { "value": 10, "suffix": "+", "label": "Partner institutions & collaborators" },
+    { "value": 2, "suffix": "", "label": "Hub regions: Bengaluru & Shivamogga" }
+  ]
+}

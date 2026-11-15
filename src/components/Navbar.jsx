@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { HiMenu, HiX } from "react-icons/hi";
-import logo from "../assets/images/logo.png";
+import { asset } from "../lib/asset.js";
+
+const logo = asset("images/logo.png");
 
 const LINKS = [
   { href: "#about", label: "About" },
+  { href: "#symbiocene", label: "Symbiocene" },
   { href: "#work", label: "Our Work" },
+  { href: "#principles", label: "Principles" },
+  { href: "#team", label: "Team" },
   { href: "#gallery", label: "Gallery" },
-  { href: "#partners", label: "Partners" },
-  { href: "#involved", label: "Get Involved" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -27,7 +29,7 @@ export default function Navbar() {
     <motion.header
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 1.4, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.8, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-forest-950/70 py-3 shadow-[0_8px_30px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl"
@@ -97,7 +99,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + i * 0.07 }}
-                  className="text-2xl font-medium text-cream-50"
+                  className="font-display text-4xl font-light text-cream-50"
                 >
                   {l.label}
                 </motion.a>

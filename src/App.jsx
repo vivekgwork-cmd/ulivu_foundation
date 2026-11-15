@@ -7,9 +7,12 @@ import Navbar from "./components/Navbar.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
-import Stats from "./components/Stats.jsx";
-import Programs from "./components/Programs.jsx";
+import Symbiocene from "./components/Symbiocene.jsx";
+import Focus from "./components/Focus.jsx";
+import Work from "./components/Work.jsx";
 import Campaign from "./components/Campaign.jsx";
+import Principles from "./components/Principles.jsx";
+import Team from "./components/Team.jsx";
 import Gallery from "./components/Gallery.jsx";
 import Partners from "./components/Partners.jsx";
 import Involved from "./components/Involved.jsx";
@@ -32,6 +35,7 @@ export default function App() {
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
+    window.__lenis = lenis;
 
     // Lenis owns scrolling now, so plain <a href="#..."> jumps need to be
     // routed through it explicitly or they land instantly with no easing.
@@ -55,16 +59,18 @@ export default function App() {
     return () => {
       document.removeEventListener("click", onClick);
       lenis.destroy();
+      delete window.__lenis;
     };
   }, []);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1600);
+    const t = setTimeout(() => setLoading(false), 1900);
     return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = loading ? "hidden" : "";
+    if (loading) window.__lenis?.stop();
+    else window.__lenis?.start();
   }, [loading]);
 
   return (
@@ -75,14 +81,14 @@ export default function App() {
       <Navbar />
 
       <main className="relative">
-        {/* Every section below carries its own top→bottom gradient, tuned so
-            each one ends exactly where the next begins — one continuous
-            flow of colour with no hard seams anywhere on the page. */}
         <Hero />
         <About />
-        <Stats />
-        <Programs />
+        <Symbiocene />
+        <Focus />
+        <Work />
         <Campaign />
+        <Principles />
+        <Team />
         <Gallery />
         <Partners />
         <Involved />

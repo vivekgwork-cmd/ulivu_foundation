@@ -1,0 +1,14 @@
+{
+  "eyebrow": "The Founding Principles",
+  "title": "Voices we walk with",
+  "items": [
+    { "name": "Jataka Tales", "years": "Ancient Buddhist tradition", "quote": "Articulates interspecies compassion, ethical leadership, cooperative interdependence and a critique of greed.", "isQuote": false, "image": "images/principles/jataka.jpg", "credit": "Javasakunda Jataka relief, Cleveland Museum of Art (CC0)" },
+    { "name": "M. K. Gandhi", "years": "1869 – 1948", "quote": "God forbid . . . that India should ever take to industrialization after the manner of the West.", "isQuote": true, "image": "images/principles/gandhi.jpg", "credit": "Elliott & Fry, 1931 (public domain)" },
+    { "name": "J. C. Kumarappa", "years": "1892 – 1960", "quote": "The true purpose of education is to make the person capable of understanding the inner meaning of life and reality.", "isQuote": true, "image": "images/principles/kumarappa.jpg", "credit": "Public domain, via Wikimedia Commons" },
+    { "name": "James Lovelock", "years": "1919 – 2022", "quote": "An inefficient virus kills its host. A clever virus stays with it.", "isQuote": true, "image": "images/principles/lovelock.jpg", "credit": "Bruno Comby, CC BY-SA 1.0, via Wikimedia Commons" },
+    { "name": "Rachel Carson", "years": "1907 – 1964", "quote": "In nature nothing exists alone. In every outthrust headland, in every curving beach, in every grain of sand there is the story of the earth.", "isQuote": true, "image": "images/principles/carson.jpg", "credit": "U.S. Fish and Wildlife Service (public domain)" },
+    { "name": "Maurice Merleau-Ponty", "years": "1908 – 1961", "quote": "The world and I are within one another.", "isQuote": true, "image": "images/principles/merleau_ponty.jpg", "credit": "Perig Gouanvic, CC BY 3.0, via Wikimedia Commons" },
+    { "name": "E. F. Schumacher", "years": "1911 – 1977", "quote": "Any intelligent fool can make things bigger and more complex... It takes a touch of genius and a lot of courage to move in the opposite direction.", "isQuote": true, "image": "", "credit": "" },
+    { "name": "Vandana Shiva", "years": "b. 1952", "quote": "Whenever we engage in consumption or production patterns which take more than we need, we are engaging in violence.", "isQuote": true, "image": "images/principles/shiva.jpg", "credit": "Augustus Binu, CC BY-SA 3.0, via Wikimedia Commons" }
+  ]
+}

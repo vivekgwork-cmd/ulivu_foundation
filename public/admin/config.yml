@@ -1,0 +1,220 @@
+# Decap CMS configuration: https://decapcms.org/docs/configuration-options/
+# Every edit is committed to `main`, which triggers the GitHub Pages deploy (~1-2 min).
+
+backend:
+  name: github
+  repo: vivekgwork-cmd/ulivu_foundation
+  branch: main
+  commit_messages:
+    update: "content: update {{slug}}"
+    uploadMedia: "content: upload {{path}}"
+    deleteMedia: "content: delete {{path}}"
+
+# `npx decap-server` + `npm run dev` lets you edit locally without logging in.
+local_backend: true
+
+site_url: https://vivekgwork-cmd.github.io/ulivu_foundation/
+display_url: https://vivekgwork-cmd.github.io/ulivu_foundation/
+logo_url: /ulivu_foundation/images/logo.png
+
+media_folder: public/images/uploads
+public_folder: /ulivu_foundation/images/uploads
+
+icon_options: &icons
+  - { label: "Tree", value: "tree" }
+  - { label: "Recycle", value: "recycle" }
+  - { label: "Binoculars", value: "binoculars" }
+  - { label: "Megaphone", value: "megaphone" }
+  - { label: "Teaching", value: "teach" }
+  - { label: "Research flask", value: "flask" }
+  - { label: "Seedling", value: "seedling" }
+  - { label: "Helping hands", value: "hands" }
+  - { label: "Water", value: "water" }
+  - { label: "Network / web", value: "web" }
+  - { label: "Systems tree", value: "systems" }
+  - { label: "Leaf", value: "leaf" }
+  - { label: "Butterfly (symbiosis)", value: "symbiosis" }
+
+collections:
+  - name: pages
+    label: Website content
+    editor: { preview: false }
+    files:
+      - name: site
+        label: "Home: hero, about, Symbiocene, contact"
+        file: src/content/site.json
+        fields:
+          - { name: name, label: Short name, widget: string }
+          - { name: fullName, label: Full name, widget: string }
+          - { name: tagline, label: "Tagline (separate with ·)", widget: string }
+          - name: hero
+            label: Hero (top of page)
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Headline line 1, widget: string }
+              - { name: highlight, label: Headline line 2 (gold italic), widget: string }
+              - { name: subtitle, label: Subtitle, widget: text }
+              - { name: image, label: Background image, widget: image }
+          - name: about
+            label: About / Who we are
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: body, label: "Text (blank line = new paragraph)", widget: text }
+              - { name: founded, label: Founded year, widget: string }
+              - { name: image, label: Image, widget: image }
+          - name: symbiocene
+            label: The Symbiocene
+            widget: object
+            fields:
+              - { name: eyebrow, label: Big title, widget: string }
+              - { name: statement, label: Main statement, widget: text }
+              - { name: shift, label: Highlighted line, widget: text }
+              - { name: body, label: Paragraph below, widget: text }
+              - { name: image, label: Image, widget: image }
+          - name: involved
+            label: Get involved
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - name: cards
+                label: Cards
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+                  - { name: cta, label: Link text, widget: string }
+                  - { name: href, label: "Link (#contact or https://…)", widget: string }
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: title, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: whatsapp, label: WhatsApp number, widget: string }
+              - { name: instagram, label: Instagram handle (no @), widget: string }
+              - { name: location, label: Location, widget: string }
+
+      - name: focus
+        label: "Our Core (focus areas)"
+        file: src/content/focus.json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - name: items
+            label: Focus areas
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: icon, label: Icon, widget: select, options: *icons }
+              - { name: text, label: Text, widget: text }
+
+      - name: principles
+        label: Founding principles
+        file: src/content/principles.json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - name: items
+            label: Thinkers & traditions
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: years, label: "Years / descriptor", widget: string, required: false }
+              - { name: quote, label: Quote or description, widget: text }
+              - { name: isQuote, label: "Show as a quotation (with “ ” marks)", widget: boolean, default: true }
+              - { name: image, label: Portrait, widget: image, required: false }
+              - { name: credit, label: Image credit / licence, widget: string, required: false }
+
+      - name: team
+        label: Team & mentors
+        file: src/content/team.json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - name: members
+            label: Team members
+            widget: list
+            summary: "{{fields.name}} ({{fields.role}})"
+            fields: &person
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: photo, label: Photo, widget: image, required: false }
+              - { name: bio, label: "Bio (blank line = new paragraph)", widget: text }
+          - { name: mentorsTitle, label: Mentors heading, widget: string }
+          - name: mentors
+            label: Mentors (section is hidden while empty)
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields: *person
+
+      - name: work
+        label: Our work & stats
+        file: src/content/work.json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - name: programs
+            label: Programmes
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: icon, label: Icon, widget: select, options: *icons }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: stats
+            label: Stats
+            widget: list
+            fields:
+              - { name: value, label: Number, widget: number, value_type: int }
+              - { name: suffix, label: "Suffix (e.g. +)", widget: string, required: false }
+              - { name: label, label: Label, widget: string }
+
+      - name: campaign
+        label: Active campaign
+        file: src/content/campaign.json
+        fields:
+          - { name: show, label: Show this section, widget: boolean, default: true }
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - { name: body, label: Text, widget: text }
+          - { name: image, label: Background image, widget: image }
+          - { name: points, label: Key points, widget: list, field: { name: point, label: Point, widget: string } }
+          - name: stats
+            label: Stats
+            widget: list
+            fields:
+              - { name: value, label: Value, widget: string }
+              - { name: unit, label: Unit, widget: string, required: false }
+              - { name: label, label: Label, widget: string }
+          - { name: ask, label: Our ask, widget: text }
+
+      - name: gallery
+        label: Gallery
+        file: src/content/gallery.json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - name: photos
+            label: Photos
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: caption, label: Caption, widget: string }
+
+      - name: partners
+        label: Partners
+        file: src/content/partners.json
+        fields:
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: title, label: Heading, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: partners, label: Partner names, widget: list, field: { name: name, label: Name, widget: string } }

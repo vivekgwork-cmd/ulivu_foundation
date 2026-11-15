@@ -1,104 +1,97 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import treeImg from "../assets/images/forest-mist.jpg";
-import logo from "../assets/images/logo.png";
-import { pillars } from "../data/content.js";
+import { motion, useTransform } from "framer-motion";
+import { useScrollProgress } from "../lib/useScrollProgress.js";
+import site from "../content/site.json";
+import { asset, paragraphs } from "../lib/asset.js";
+import { Eyebrow, MaskedWords, Reveal } from "./ui/Reveal.jsx";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 34 },
-  show: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
+function ScrollWord({ word, progress, range }) {
+  const opacity = useTransform(progress, range, [0.15, 1]);
+  return (
+    <motion.span style={{ opacity }} className="inline">
+      {word}{" "}
+    </motion.span>
+  );
+}
+
+// The first paragraph lights up word by word as you scroll through it.
+function ScrollText({ text, className }) {
+  const ref = useRef(null);
+  const scrollYProgress = useScrollProgress(ref, ["start 0.85", "end 0.45"]);
+  const words = text.split(" ");
+  return (
+    <p ref={ref} className={className}>
+      {words.map((w, i) => (
+        <ScrollWord key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
+      ))}
+    </p>
+  );
+}
 
 export default function About() {
+  const { about, name } = site;
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
+  const scrollYProgress = useScrollProgress(ref, ["start end", "end start"]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+  const clip = useTransform(scrollYProgress, [0.05, 0.4], ["inset(18% 18% 18% 18% round 200px)", "inset(0% 0% 0% 0% round 28px)"]);
+  const badgeY = useTransform(scrollYProgress, [0, 1], [120, -120]);
+  const [lead, ...rest] = paragraphs(about.body);
 
   return (
-    <section
-      id="about"
-      ref={ref}
-      className="relative overflow-hidden px-[6%] py-28 sm:py-36"
-      style={{ background: "linear-gradient(180deg, var(--color-forest-950), var(--color-forest-900))" }}
-    >
-      <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-forest-500/20 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-gold-400/10 blur-[110px]" />
+    <section id="about" ref={ref} className="relative overflow-hidden bg-forest-950 px-4 py-28 sm:px-8 sm:py-40">
+      <div className="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-forest-500/20 blur-[110px]" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-16 lg:grid-cols-[0.85fr_1.15fr]">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.4 }}
-          variants={fadeUp}
-          className="relative mx-auto w-full max-w-md"
-        >
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-30px_rgba(10,26,11,0.55)]">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+        <div className="relative order-2 lg:order-1">
+          <motion.div style={{ clipPath: clip }} className="relative aspect-[4/5] overflow-hidden rounded-[28px]">
             <motion.img
-              src={treeImg}
-              alt="A lone tree standing wide against an open sky"
-              className="h-full w-full scale-110 object-cover"
+              src={asset(about.image)}
+              alt="Mist rising through a forest"
+              className="absolute inset-0 h-[130%] w-full object-cover"
               style={{ y: imgY }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest-950/40 via-transparent to-transparent" />
-          </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-forest-950/50 to-transparent" />
+          </motion.div>
+
+          <motion.div
+            style={{ y: badgeY }}
+            className="absolute -right-2 bottom-10 rounded-3xl border border-cream-50/15 bg-forest-900/80 p-6 text-center shadow-2xl backdrop-blur-xl sm:-right-10"
+          >
+            <p className="font-display text-5xl font-light text-gold-300">{about.founded}</p>
+            <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-cream-100/70">Founded</p>
+          </motion.div>
+
           <motion.img
-            src={logo}
-            alt="Ulivu Foundation"
-            className="absolute -bottom-8 -right-8 h-24 w-24 rounded-full border-4 border-cream-50 bg-cream-50 p-2 shadow-xl sm:h-28 sm:w-28"
-            initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
-            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            src={asset("images/logo.png")}
+            alt=""
+            aria-hidden
+            className="absolute -left-6 -top-8 h-24 w-24 rounded-full bg-cream-50 p-2.5 shadow-xl"
+            initial={{ opacity: 0, rotate: -40, scale: 0.6 }}
+            whileInView={{ opacity: 1, rotate: 0, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1, delay: 0.3 }}
           />
-        </motion.div>
+        </div>
 
-        <div>
-          <motion.p custom={0} initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
-            className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-gold-500">
-            Who We Are
-          </motion.p>
-          <motion.h2 custom={1} initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
-            className="text-balance text-3xl font-semibold leading-tight text-cream-50 sm:text-5xl">
-            A Centre for the Symbiocene
-          </motion.h2>
-
-          <motion.p custom={2} initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
-            className="mt-6 text-[15px] leading-relaxed text-cream-100/80 sm:text-base">
-            The <strong className="text-gold-300">Symbiocene</strong> is the era we're trying to
-            build — one where human life grows in symbiosis with the rest of the living world,
-            instead of at its expense. Ulivu Foundation was founded by{" "}
-            <strong className="text-cream-50">Dr. Seema S. R.</strong>, an academician, researcher
-            and environmental changemaker, to turn that idea into everyday practice: in apartment
-            courtyards, school grounds, forest ranges and village panchayats across Karnataka.
-          </motion.p>
-          <motion.p custom={3} initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}
-            className="mt-4 text-[15px] leading-relaxed text-cream-100/70 sm:text-base">
-            We work as connectors as much as doers — bringing together residents, students,
-            foresters, panchayats and fellow non-profits around three commitments.
-          </motion.p>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {pillars.map((p, i) => (
-              <motion.div
-                key={p.title}
-                custom={i}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                whileHover={{ y: -6 }}
-                className="rounded-2xl border border-cream-50/10 bg-cream-50/5 p-5 backdrop-blur-sm transition-colors hover:border-gold-400/40 hover:bg-cream-50/10"
-              >
-                <p.icon className="mb-3 text-2xl text-gold-400" />
-                <h3 className="mb-1.5 font-semibold text-cream-50">{p.title}</h3>
-                <p className="text-sm leading-relaxed text-cream-100/70">{p.text}</p>
-              </motion.div>
+        <div className="order-1 lg:order-2">
+          <Eyebrow>{about.eyebrow}</Eyebrow>
+          <h2 className="font-display text-balance text-4xl font-light leading-[1.08] text-cream-50 sm:text-6xl">
+            <MaskedWords text={about.title} />
+          </h2>
+          <ScrollText text={lead} className="mt-10 text-lg leading-relaxed text-cream-50 sm:text-xl" />
+          {rest.map((p, i) => (
+            <Reveal key={i} as="p" delay={0.1} className="mt-6 text-base leading-relaxed text-cream-100/70">
+              {p}
+            </Reveal>
+          ))}
+          <Reveal delay={0.2} className="mt-10 flex flex-wrap gap-3">
+            {site.tagline.split("·").map((t) => (
+              <span key={t} className="rounded-full border border-gold-300/30 px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
+                {t.trim()}
+              </span>
             ))}
-          </div>
+          </Reveal>
+          <span className="sr-only">{name}</span>
         </div>
       </div>
     </section>
